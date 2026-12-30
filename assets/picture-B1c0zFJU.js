@@ -1,5 +1,5 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./picture-D4nqFD_o.js","./ipc-MdjccYXR.js","./three.module-xFo-uWys.js","./picture-CqKg6cg0.css"])))=>i.map(i=>d[i]);
-import{n as e,t}from"./preload-helper-CeU1ikRn.js";import{t as n}from"./ipc-MdjccYXR.js";var r=`<!doctype html>\r
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./picture-BmWOa9m2.js","./ipc-BrV7tubW.js","./three.module-xFo-uWys.js","./picture-CqKg6cg0.css"])))=>i.map(i=>d[i]);
+import{n as e,t}from"./preload-helper-BD6sMjKe.js";import{t as n}from"./ipc-BrV7tubW.js";var r=`<!doctype html>\r
 <html lang="en">\r
   <head>\r
     <meta charset="UTF-8" />\r
@@ -255,7 +255,7 @@ import{n as e,t}from"./preload-helper-CeU1ikRn.js";import{t as n}from"./ipc-Mdjc
       .scene {\r
         position: relative;\r
         /* Fills a taller window (size: large or huge), and is the usual 380 px in the usual one. */\r
-        height: clamp(380px, calc(100vh - 190px), 1500px);\r
+        height: clamp(min(380px, calc(100vh - 92px)), calc(100vh - 190px), 1500px);\r
         flex-shrink: 0;\r
         border-radius: 14px;\r
         overflow: hidden;\r
@@ -324,6 +324,60 @@ import{n as e,t}from"./preload-helper-CeU1ikRn.js";import{t as n}from"./ipc-Mdjc
       }\r
       .callout.on {\r
         opacity: 1;\r
+      }\r
+      /* Floating over the webcam: no glass or frame, only a soft shade behind what's drawn. */\r
+      body.floating .card {\r
+        background: none;\r
+        border-color: transparent;\r
+        box-shadow: none;\r
+      }\r
+      body.floating header {\r
+        position: absolute;\r
+        inset: 0 0 auto;\r
+        z-index: 3;\r
+        border: 0;\r
+        opacity: 0;\r
+        background: rgba(16, 17, 21, 0.72);\r
+        transition: opacity 0.2s;\r
+      }\r
+      body.floating .card:hover header,\r
+      body.floating header:focus-within {\r
+        opacity: 1;\r
+      }\r
+      body.floating main {\r
+        padding: 0;\r
+        gap: 6px;\r
+      }\r
+      body.floating .scene {\r
+        flex: 1 1 auto;\r
+        height: auto;\r
+        min-height: 0;\r
+        border-radius: 0;\r
+        box-shadow: none;\r
+        background: radial-gradient(ellipse at 50% 50%, rgba(8, 10, 14, 0.42), rgba(8, 10, 14, 0.2) 45%, transparent 70%);\r
+      }\r
+      body.floating .svg {\r
+        background: rgba(8, 10, 14, 0.42);\r
+        box-shadow: none;\r
+      }\r
+      body.floating .svg svg {\r
+        max-height: calc(100vh - 20px);\r
+      }\r
+      body.floating .callout {\r
+        font-size: 15px;\r
+      }\r
+      body.floating .hint {\r
+        display: none;\r
+      }\r
+      body.floating footer,\r
+      body.floating .caption {\r
+        border: 0;\r
+        border-radius: 12px;\r
+        background: rgba(16, 17, 21, 0.78);\r
+      }\r
+      body.floating .caption {\r
+        padding: 6px 12px;\r
+        color: var(--text);\r
       }\r
       footer {\r
         flex-shrink: 0;\r
@@ -496,4 +550,4 @@ import{n as e,t}from"./preload-helper-CeU1ikRn.js";import{t as n}from"./ipc-Mdjc
     <script type="module" src="./picture.ts"><\/script>\r
   </body>\r
 </html>\r
-`,i=new Map,a,o=e=>parent.postMessage(e,location.origin),s=(e,t)=>{e===n.pictureShow&&(a=t);for(let n of i.get(e)??[])n(t)};window.heyclaude={on(e,t){let n=i.get(e);return n||i.set(e,n=new Set),n.add(t),()=>n.delete(t)},send(e,t){if(e===n.pictureClose)return o({picture:`close`});if(e===n.pictureControl&&(t===`replay`||t===`slower`)&&a){let{spokenRate:e,update:r,streamed:i,...o}=a;s(n.pictureShow,{...o,update:!1,replay:!0,...t===`slower`?{pace:1.6}:{}})}}},window.addEventListener(`message`,t=>{if(t.source!==parent||t.origin!==location.origin)return;let n=t.data;n&&typeof n==`object`&&e.includes(n.channel)&&s(n.channel,n.payload)});var c=new DOMParser().parseFromString(r,`text/html`);c.querySelectorAll(`script`).forEach(e=>e.remove());for(let e of c.head.querySelectorAll(`style`))document.head.append(document.importNode(e,!0));document.body.replaceChildren(...[...c.body.childNodes].map(e=>document.importNode(e,!0))),document.documentElement.classList.add(`in-app`),await t(()=>import(`./picture-D4nqFD_o.js`),__vite__mapDeps([0,1,2,3]),import.meta.url),o({picture:`ready`});
+`,i=new Map,a,o=e=>parent.postMessage(e,location.origin),s=(e,t)=>{e===n.pictureShow&&(a=t);for(let n of i.get(e)??[])n(t)};window.heyclaude={on(e,t){let n=i.get(e);return n||i.set(e,n=new Set),n.add(t),()=>n.delete(t)},send(e,t){if(e===n.pictureClose)return o({picture:`close`});if(e===n.pictureControl&&(t===`replay`||t===`slower`)&&a){let{spokenRate:e,update:r,streamed:i,...o}=a;s(n.pictureShow,{...o,update:!1,replay:!0,...t===`slower`?{pace:1.6}:{}})}}},window.addEventListener(`message`,t=>{if(t.source!==parent||t.origin!==location.origin)return;let n=t.data;n&&typeof n==`object`&&e.includes(n.channel)&&s(n.channel,n.payload)});var c=new DOMParser().parseFromString(r,`text/html`);c.querySelectorAll(`script`).forEach(e=>e.remove());for(let e of c.head.querySelectorAll(`style`))document.head.append(document.importNode(e,!0));document.body.replaceChildren(...[...c.body.childNodes].map(e=>document.importNode(e,!0))),document.documentElement.classList.add(`in-app`),await t(()=>import(`./picture-BmWOa9m2.js`),__vite__mapDeps([0,1,2,3]),import.meta.url),o({picture:`ready`});
